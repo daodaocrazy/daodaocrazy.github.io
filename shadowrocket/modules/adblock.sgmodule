@@ -1,131 +1,51 @@
 #!name=Ultimate iOS AdBlock
-#!desc=AntiAD + AWAvenue + AdGuard + EasyList + Custom CN AdBlock
-#!author=custom
-#!version=3.7
+#!desc=AntiAD + AWAvenue + Custom CN AdBlock
+#!author=daodaocrazy
+#!version=3.8
 
 ########################################
-# Remote AdBlock Rules (Auto Update)
+# 去广告模块 (2026-12-18 整理)
+# - 远程规则只留 Anti-AD + 秋风两套主力，
+#   删掉 AdGuard/EasyListChina/大圣三套重叠规则
+# - 删掉全部注释掉的死规则 (腾讯/QQ音乐等)
+# - 删掉过宽的 URL-REGEX (splash/startup/ads
+#   会误杀正常接口) 和 analytics/tracking 关键词
+# - 去重、统一大小写
+# 注意: 本模块只管去广告，Tailscale/AI 分流
+#       在各自模块里，不要往这里加
 ########################################
 
 [Rule]
 
-# WorkBuddy / QQ API endpoints: allow before remote RULE-SET REJECTs
+# ===== 白名单 (放最前，避免被远程规则误杀) =====
 DOMAIN-SUFFIX,copilot.tencent.com,PROXY
 DOMAIN,oth.eve.mdt.qq.com,DIRECT
 DOMAIN,rmonitor.qq.com,DIRECT
+DOMAIN-SUFFIX,trae.cn,DIRECT
 
-# T3 Code: all *.t3.codes subdomains (keep first so they never fall through to DIRECT)
-# DOMAIN-SUFFIX,t3.codes,PROXY
-# T3 Code data plane: the environment tunnel lives on *.t3coderelay.com
-# DOMAIN-SUFFIX,t3coderelay.com,PROXY
-
-# Anti-AD 国内最强广告规则
+# ===== 远程广告规则 (自动更新) =====
+# Anti-AD 国内广告规则
 RULE-SET,https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-sr.txt,REJECT
-
 # 秋风广告规则
 RULE-SET,https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Shadowrocket/Ads.conf,REJECT
 
-# AdGuard Mobile Ads
-RULE-SET,https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/MobileFilter/sections/adservers.txt,REJECT
-
-# EasyList China
-RULE-SET,https://easylist-downloads.adblockplus.org/easylistchina.txt,REJECT
-
-# 大圣广告规则
-RULE-SET,https://raw.githubusercontent.com/lmfstar/adblock-rules/master/surge.txt,REJECT
-
-
-########################################
-# Tencent Ads (广点通)
-########################################
-
-# DOMAIN-SUFFIX,gdt.qq.com,REJECT
-# DOMAIN-SUFFIX,e.qq.com,REJECT
-# DOMAIN-SUFFIX,ad.qq.com,REJECT
-# DOMAIN-SUFFIX,adsmind.qq.com,REJECT
-
-
-########################################
-# QQ Music Ads (QQ音乐广告拦截 - 增强版)
-########################################
-
-# ========== 通配域名后缀 ==========
-# 腾讯广告素材与分发
-# DOMAIN-SUFFIX,ugdtimg.com,REJECT
-# DOMAIN-SUFFIX,gtimg.cn,REJECT
-# DOMAIN-SUFFIX,l.qq.com,REJECT
-
-# 腾讯音乐广告系统 (TME AD)
-# DOMAIN-SUFFIX,tmead.y.qq.com,REJECT
-# DOMAIN-SUFFIX,tmeadquic.y.qq.com,REJECT
-# DOMAIN-SUFFIX,tmeadbak.y.qq.com,REJECT
-# DOMAIN-SUFFIX,qkcdn6-media.tencentmusic.com,REJECT
-
-# 腾讯系统计与测速
-# DOMAIN-SUFFIX,trace.qq.com,REJECT
-# DOMAIN-SUFFIX,tpstelemetry.tencentmusic.com,REJECT
-
-# ========== 关键词匹配 ==========
-# 拦截所有包含广告特征词的域名
-# DOMAIN-KEYWORD,adsmind,REJECT
-# DOMAIN-KEYWORD,admgr,REJECT
-# DOMAIN-KEYWORD,adv.music,REJECT
-# DOMAIN-KEYWORD,adstats,REJECT
-# DOMAIN-KEYWORD,monitor.music,REJECT
-
-# ========== URL正则拦截 ==========
-# 拦截开屏广告配置请求
-# URL-REGEX,^https?:\/\/.*\.y\.qq\.com\/.*(adv|splash|pre_load),REJECT
-
-# ========== 具体域名补充 ==========
-# DOMAIN,u6.y.qq.com,REJECT
-# DOMAIN,oth.bls.mdt.qq.com,REJECT
-# DOMAIN,stat6.y.qq.com,REJECT
-# DOMAIN,m.cn.miaozhen.com,REJECT
-
-
-########################################
-# ByteDance Ads (穿山甲)
-########################################
-
+# ===== 字节跳动 (穿山甲) =====
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN-SUFFIX,ctobsnssdk.com,REJECT
-DOMAIN-SUFFIX,bytescm.com,REJECT
-DOMAIN-SUFFIX,snssdk.com,REJECT
+DOMAIN-KEYWORD,pangolin-sdk,REJECT
+DOMAIN-KEYWORD,volceapplog,REJECT
 
-
-########################################
-# Sigmob Ads
-########################################
-
+# ===== 国内广告联盟 =====
 DOMAIN-SUFFIX,sigmob.cn,REJECT
 DOMAIN-SUFFIX,sigmob.com,REJECT
-
-
-########################################
-# Baidu Ads
-########################################
-
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,atanx.alicdn.com,REJECT
+DOMAIN-SUFFIX,atanx2.alicdn.com,REJECT
 DOMAIN-SUFFIX,bgg.baidu.com,REJECT
 DOMAIN-SUFFIX,cpro.baidu.com,REJECT
 DOMAIN-SUFFIX,pos.baidu.com,REJECT
 DOMAIN-SUFFIX,dup.baidustatic.com,REJECT
-
-
-########################################
-# Alibaba Tanx Ads
-########################################
-
-DOMAIN-SUFFIX,tanx.com,REJECT
-DOMAIN-SUFFIX,atanx.alicdn.com,REJECT
-DOMAIN-SUFFIX,atanx2.alicdn.com,REJECT
-
-
-########################################
-# DSP Ad Networks
-########################################
-
 DOMAIN-SUFFIX,66mobi.com,REJECT
 DOMAIN-SUFFIX,adwangmai.com,REJECT
 DOMAIN-SUFFIX,beizi.biz,REJECT
@@ -136,24 +56,15 @@ DOMAIN-SUFFIX,fancyapi.com,REJECT
 DOMAIN-SUFFIX,adview.cn,REJECT
 DOMAIN-SUFFIX,adview.com,REJECT
 
-
-########################################
-# Tracking / Analytics SDK
-########################################
-
+# ===== 统计/追踪 SDK =====
 DOMAIN-SUFFIX,umeng.com,REJECT
 DOMAIN-SUFFIX,miaozhen.com,REJECT
 DOMAIN-SUFFIX,cnzz.com,REJECT
 DOMAIN-SUFFIX,talkingdata.net,REJECT
 DOMAIN-SUFFIX,admaster.com.cn,REJECT
 DOMAIN-SUFFIX,growingio.com,REJECT
-# DOMAIN-SUFFIX,bugly.qq.com,REJECT
 
-
-########################################
-# Global Web Ads
-########################################
-
+# ===== 国外广告 =====
 DOMAIN-SUFFIX,doubleclick.net,REJECT
 DOMAIN-SUFFIX,googlesyndication.com,REJECT
 DOMAIN-SUFFIX,googleadservices.com,REJECT
@@ -161,28 +72,17 @@ DOMAIN-SUFFIX,admob.com,REJECT
 DOMAIN-SUFFIX,ads.yahoo.com,REJECT
 DOMAIN-SUFFIX,analytics.yahoo.com,REJECT
 
-
-########################################
-# Keyword Ad Blocking
-########################################
-
+# ===== 关键词拦截 =====
 DOMAIN-KEYWORD,adservice,REJECT
 DOMAIN-KEYWORD,adserver,REJECT
 DOMAIN-KEYWORD,adsdk,REJECT
 DOMAIN-KEYWORD,adtrack,REJECT
-DOMAIN-KEYWORD,analytics,REJECT
-DOMAIN-KEYWORD,tracking,REJECT
 
-
-########################################
-# Weibo Ads
-########################################
-
+# ===== 微博 =====
 DOMAIN-SUFFIX,uve.weibo.com,REJECT
 DOMAIN-SUFFIX,biz.weibo.com,REJECT
 DOMAIN,sdkaction.weibo.com,REJECT
 DOMAIN,click.weibo.com,REJECT
-
 DOMAIN,sdk.weibo.cn,REJECT
 DOMAIN,adimg.wbimg.cn,REJECT
 DOMAIN,adstrategy.biz.weibo.com,REJECT
@@ -192,74 +92,18 @@ DOMAIN,beacon.sina.com.cn,REJECT
 DOMAIN,dp.im.weibo.cn,REJECT
 DOMAIN,vip.storage.weibo.com,REJECT
 DOMAIN,gateway.im.weibo.cn,REJECT
-#DOMAIN,tva1.sinaimg.cn,REJECT
-#DOMAIN,tvax1.sinaimg.cn,REJECT
-#DOMAIN,tvax2.sinaimg.cn,REJECT
-
-# 微博广告增强拦截
 DOMAIN,adimg.wb.rd.com,REJECT
 DOMAIN,adimg.uve.weibo.com,REJECT
-DOMAIN,adstrategy.biz.weibo.com,REJECT
 DOMAIN,sdkapp.uve.weibo.com,REJECT
 DOMAIN-KEYWORD,ad.sina,REJECT
 
-
-########################################
-# Zhihu Ads
-########################################
-
+# ===== 其他 App =====
 DOMAIN-SUFFIX,zhihu-web-analytics.zhihu.com,REJECT
 DOMAIN-SUFFIX,zhihu-ads.zhihu.com,REJECT
-
-
-########################################
-# Xiaohongshu Ads
-########################################
-
-# 小红书评论
-# DOMAIN-SUFFIX,edith.xiaohongshu.com,REJECT
 DOMAIN-SUFFIX,ads.xiaohongshu.com,REJECT
-
-########################################
-# Hupu Ads
-########################################
-
 DOMAIN,goblin.hupu.com,REJECT
 DOMAIN,e-goblin.hupu.com,REJECT
-DOMAIN-keyword,pangolin-sdk,REJECT
-DOMAIN-keyword,volceapplog,REJECT
-
-
-########################################
-# Taoyuangu Ad Source
-########################################
-
 DOMAIN,adfile.taoyuangu.com,REJECT
 
-
-########################################
-# Auto Generated Ads Rules
-########################################
-
-URL-REGEX,^https://.*/splash,REJECT
-URL-REGEX,^https://.*/startup,REJECT
-URL-REGEX,^https://.*/advert,REJECT
-URL-REGEX,^https://.*/ad/get,REJECT
-URL-REGEX,^https://.*/ads,REJECT
-
-
-########################################
-# Direct Rules (No Proxy)
-########################################
-
-DOMAIN-SUFFIX,trae.cn,DIRECT
-
-
-########################################
-# MITM
-########################################
-
 [MITM]
-# hostname = %APPEND% pangolin-sdk-toutiao.com, gdt.qq.com, sigmob.cn, uve.weibo.com
 hostname = %APPEND% api.weibo.cn, sdk.weibo.cn, *.sinaimg.cn
-# hostname = %APPEND% *.y.qq.com, *.tencentmusic.com
