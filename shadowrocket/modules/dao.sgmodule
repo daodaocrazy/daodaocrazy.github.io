@@ -1,0 +1,149 @@
+#!name=Dao 分流
+#!desc=Tailscale + AI 美国 + 去广告 三合一
+#!author=daodaocrazy
+#!version=1.1
+
+########################################
+# 综合分流 (2026-12-19 合并)
+# 原三个模块合并为一个，顺序即优先级:
+#   1. Tailscale 内网 (最先，避免被去广告/代理误伤)
+#   2. AI 美国分流 (AI 域名走 US-AI 组，
+#      在去广告远程规则之前，避免误杀)
+#   3. 去广告 (白名单 -> 远程规则 -> 自定义拦截)
+# 前提:
+#   - 设置 -> Tailscale 已登录开启，
+#     跳过代理里不要有 100.64.0.0/10
+#   - 策略组 US-AI 已建 (edge 订阅 16 节点)
+#   - 日常默认节点选香港/最快节点
+# 无 FINAL 规则，其他流量走默认节点
+########################################
+
+[Rule]
+
+# ===== 1. Tailscale 内网 =====
+# MagicDNS 域名 (*.ts.net) 走 Tailscale
+DOMAIN-SUFFIX,ts.net,TAILSCALE
+
+# Tailscale IPv4 网段 (100.64.0.0/10, 含 100.100.100.100 DNS)
+IP-CIDR,100.64.0.0/10,TAILSCALE,no-resolve
+
+# Tailscale IPv6 网段
+IP-CIDR6,fd7a:115c:a1e0::/48,TAILSCALE,no-resolve
+
+# ===== 2. AI 美国分流 =====
+# OpenAI / ChatGPT
+DOMAIN-SUFFIX,openai.com,US-AI
+DOMAIN-SUFFIX,chatgpt.com,US-AI
+DOMAIN-SUFFIX,oaistatic.com,US-AI
+DOMAIN-SUFFIX,oaiusercontent.com,US-AI
+
+# Claude / Anthropic
+DOMAIN-SUFFIX,claude.ai,US-AI
+DOMAIN-SUFFIX,anthropic.com,US-AI
+
+# Gemini / Google AI
+DOMAIN-SUFFIX,gemini.google.com,US-AI
+DOMAIN-SUFFIX,aistudio.google.com,US-AI
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,US-AI
+DOMAIN-SUFFIX,ai.google.dev,US-AI
+
+# Sora / Grok / Perplexity 等其他 AI
+DOMAIN-SUFFIX,sora.com,US-AI
+DOMAIN-SUFFIX,grok.com,US-AI
+DOMAIN-SUFFIX,x.ai,US-AI
+DOMAIN-SUFFIX,perplexity.ai,US-AI
+DOMAIN-SUFFIX,copilot.microsoft.com,US-AI
+DOMAIN-SUFFIX,poe.com,US-AI
+DOMAIN-SUFFIX,huggingface.co,US-AI
+
+# ===== 3. 去广告 =====
+# ===== 白名单 (放最前，避免被远程规则误杀) =====
+DOMAIN-SUFFIX,copilot.tencent.com,PROXY
+DOMAIN,oth.eve.mdt.qq.com,DIRECT
+DOMAIN,rmonitor.qq.com,DIRECT
+DOMAIN-SUFFIX,trae.cn,DIRECT
+
+# ===== 远程广告规则 (自动更新) =====
+# Anti-AD 国内广告规则
+RULE-SET,https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-sr.txt,REJECT
+# 秋风广告规则
+RULE-SET,https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Shadowrocket/Ads.conf,REJECT
+
+# ===== 字节跳动 (穿山甲) =====
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,ctobsnssdk.com,REJECT
+DOMAIN-KEYWORD,pangolin-sdk,REJECT
+DOMAIN-KEYWORD,volceapplog,REJECT
+
+# ===== 国内广告联盟 =====
+DOMAIN-SUFFIX,sigmob.cn,REJECT
+DOMAIN-SUFFIX,sigmob.com,REJECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,atanx.alicdn.com,REJECT
+DOMAIN-SUFFIX,atanx2.alicdn.com,REJECT
+DOMAIN-SUFFIX,bgg.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN-SUFFIX,dup.baidustatic.com,REJECT
+DOMAIN-SUFFIX,66mobi.com,REJECT
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+DOMAIN-SUFFIX,beizi.biz,REJECT
+DOMAIN-SUFFIX,1rtb.net,REJECT
+DOMAIN-SUFFIX,fancydsp.com,REJECT
+DOMAIN-SUFFIX,datads.cn,REJECT
+DOMAIN-SUFFIX,fancyapi.com,REJECT
+DOMAIN-SUFFIX,adview.cn,REJECT
+DOMAIN-SUFFIX,adview.com,REJECT
+
+# ===== 统计/追踪 SDK =====
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+DOMAIN-SUFFIX,cnzz.com,REJECT
+DOMAIN-SUFFIX,talkingdata.net,REJECT
+DOMAIN-SUFFIX,admaster.com.cn,REJECT
+DOMAIN-SUFFIX,growingio.com,REJECT
+
+# ===== 国外广告 =====
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN-SUFFIX,admob.com,REJECT
+DOMAIN-SUFFIX,ads.yahoo.com,REJECT
+DOMAIN-SUFFIX,analytics.yahoo.com,REJECT
+
+# ===== 关键词拦截 =====
+DOMAIN-KEYWORD,adservice,REJECT
+DOMAIN-KEYWORD,adserver,REJECT
+DOMAIN-KEYWORD,adsdk,REJECT
+DOMAIN-KEYWORD,adtrack,REJECT
+
+# ===== 微博 =====
+DOMAIN-SUFFIX,uve.weibo.com,REJECT
+DOMAIN-SUFFIX,biz.weibo.com,REJECT
+DOMAIN,sdkaction.weibo.com,REJECT
+DOMAIN,click.weibo.com,REJECT
+DOMAIN,sdk.weibo.cn,REJECT
+DOMAIN,adimg.wbimg.cn,REJECT
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,ads.weibo.com,REJECT
+DOMAIN,adimg.weibo.com,REJECT
+DOMAIN,beacon.sina.com.cn,REJECT
+DOMAIN,dp.im.weibo.cn,REJECT
+DOMAIN,vip.storage.weibo.com,REJECT
+DOMAIN,gateway.im.weibo.cn,REJECT
+DOMAIN,adimg.wb.rd.com,REJECT
+DOMAIN,adimg.uve.weibo.com,REJECT
+DOMAIN,sdkapp.uve.weibo.com,REJECT
+DOMAIN-KEYWORD,ad.sina,REJECT
+
+# ===== 其他 App =====
+DOMAIN-SUFFIX,zhihu-web-analytics.zhihu.com,REJECT
+DOMAIN-SUFFIX,zhihu-ads.zhihu.com,REJECT
+DOMAIN-SUFFIX,ads.xiaohongshu.com,REJECT
+DOMAIN,goblin.hupu.com,REJECT
+DOMAIN,e-goblin.hupu.com,REJECT
+DOMAIN,adfile.taoyuangu.com,REJECT
+
+[MITM]
+hostname = %APPEND% api.weibo.cn, sdk.weibo.cn, *.sinaimg.cn
