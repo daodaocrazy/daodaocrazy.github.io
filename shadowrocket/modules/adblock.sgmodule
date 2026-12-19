@@ -1,7 +1,7 @@
-#!name=Ultimate iOS AdBlock
-#!desc=AntiAD + AWAvenue + Custom CN AdBlock
+#!name=去广告分流
+#!desc=Anti-AD + 秋风远程规则 + 自定义国内广告拦截
 #!author=daodaocrazy
-#!version=3.8
+#!version=3.9
 
 ########################################
 # 去广告模块 (2026-12-18 整理)
