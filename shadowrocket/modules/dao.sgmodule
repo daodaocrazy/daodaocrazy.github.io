@@ -42,10 +42,17 @@ DOMAIN-SUFFIX,claude.ai,US-AI
 DOMAIN-SUFFIX,anthropic.com,US-AI
 
 # Gemini / Google AI
+DOMAIN-KEYWORD,gemini,US-AI
 DOMAIN-SUFFIX,gemini.google.com,US-AI
+DOMAIN-SUFFIX,bard.google.com,US-AI
 DOMAIN-SUFFIX,aistudio.google.com,US-AI
+DOMAIN-SUFFIX,makersuite.google.com,US-AI
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,US-AI
 DOMAIN-SUFFIX,generativelanguage.googleapis.com,US-AI
 DOMAIN-SUFFIX,ai.google.dev,US-AI
+DOMAIN-SUFFIX,notebooklm.google.com,US-AI
+DOMAIN-SUFFIX,labs.google,US-AI
+DOMAIN-SUFFIX,deepmind.google,US-AI
 
 # Sora / Grok / Perplexity 等其他 AI
 DOMAIN-SUFFIX,sora.com,US-AI
