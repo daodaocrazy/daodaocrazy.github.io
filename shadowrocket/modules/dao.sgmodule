@@ -1,7 +1,7 @@
 #!name=Dao 分流
 #!desc=Tailscale + AI 美国 + 去广告 三合一
 #!author=daodaocrazy
-#!version=1.3
+#!version=1.3.1
 
 ########################################
 # 综合分流 (2026-12-19 合并)
@@ -58,11 +58,20 @@ DOMAIN,ogs.google.com,US-AI
 DOMAIN,waa-pa.clients6.google.com,US-AI
 DOMAIN,csp.withgoogle.com,US-AI
 # Google 全家桶整段走 US-AI（2026-12-26 用户要求：Gemini 仍不行，Google 相关全走美国）
+# 例外：Google 广告域名仍拦截，必须放在 KEYWORD,google 之前，否则会被 US-AI 规则遮蔽
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
 DOMAIN-KEYWORD,google,US-AI
 DOMAIN-SUFFIX,youtube.com,US-AI
+DOMAIN-SUFFIX,youtu.be,US-AI
 DOMAIN-SUFFIX,ytimg.com,US-AI
 DOMAIN-SUFFIX,ggpht.com,US-AI
 DOMAIN-SUFFIX,withgoogle.com,US-AI
+# Google 旗下但域名里不带 google 的：Firebase / 更新分发
+DOMAIN-SUFFIX,firebaseio.com,US-AI
+DOMAIN-SUFFIX,firebaseapp.com,US-AI
+DOMAIN-SUFFIX,gvt1.com,US-AI
+DOMAIN-SUFFIX,gvt2.com,US-AI
 DOMAIN-SUFFIX,ai.google.dev,US-AI
 DOMAIN-SUFFIX,notebooklm.google.com,US-AI
 DOMAIN-SUFFIX,labs.google,US-AI
@@ -127,8 +136,7 @@ DOMAIN-SUFFIX,growingio.com,REJECT
 
 # ===== 国外广告 =====
 DOMAIN-SUFFIX,doubleclick.net,REJECT
-DOMAIN-SUFFIX,googlesyndication.com,REJECT
-DOMAIN-SUFFIX,googleadservices.com,REJECT
+# googlesyndication/googleadservices 已提前到 KEYWORD,google 之前拦截
 DOMAIN-SUFFIX,admob.com,REJECT
 DOMAIN-SUFFIX,ads.yahoo.com,REJECT
 DOMAIN-SUFFIX,analytics.yahoo.com,REJECT
