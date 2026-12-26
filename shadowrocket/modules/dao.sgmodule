@@ -1,7 +1,7 @@
 #!name=Dao 分流
 #!desc=Tailscale + AI 美国 + 去广告 三合一
 #!author=daodaocrazy
-#!version=1.2
+#!version=1.2.1
 
 ########################################
 # 综合分流 (2026-12-19 合并)
@@ -80,7 +80,7 @@ DOMAIN-SUFFIX,trae.cn,DIRECT
 
 # ===== 远程广告规则 (自动更新) =====
 # Anti-AD 国内广告规则
-RULE-SET,https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-sr.txt,REJECT
+RULE-SET,https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt,REJECT
 # 秋风广告规则
 RULE-SET,https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Shadowrocket/Ads.conf,REJECT
 
