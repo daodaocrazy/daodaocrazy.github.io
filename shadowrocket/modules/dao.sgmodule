@@ -1,7 +1,7 @@
 #!name=Dao 分流
 #!desc=Tailscale + AI 美国 + 去广告 三合一
 #!author=daodaocrazy
-#!version=1.1
+#!version=1.2
 
 ########################################
 # 综合分流 (2026-12-19 合并)
@@ -49,6 +49,14 @@ DOMAIN-SUFFIX,aistudio.google.com,US-AI
 DOMAIN-SUFFIX,makersuite.google.com,US-AI
 DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,US-AI
 DOMAIN-SUFFIX,generativelanguage.googleapis.com,US-AI
+# Gemini 手机端还会动态请求其他 *.googleapis.com；测试版先整段走 US-AI
+DOMAIN-SUFFIX,googleapis.com,US-AI
+# Gemini 页面/应用静态资源
+DOMAIN-SUFFIX,gstatic.com,US-AI
+DOMAIN-SUFFIX,googleusercontent.com,US-AI
+DOMAIN,ogs.google.com,US-AI
+DOMAIN,waa-pa.clients6.google.com,US-AI
+DOMAIN,csp.withgoogle.com,US-AI
 DOMAIN-SUFFIX,ai.google.dev,US-AI
 DOMAIN-SUFFIX,notebooklm.google.com,US-AI
 DOMAIN-SUFFIX,labs.google,US-AI
