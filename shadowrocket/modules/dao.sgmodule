@@ -1,7 +1,7 @@
 #!name=Dao 分流
 #!desc=Tailscale + AI 美国 + 去广告 三合一
 #!author=daodaocrazy
-#!version=1.3.1
+#!version=1.3.2
 
 ########################################
 # 综合分流 (2026-12-19 合并)
@@ -36,10 +36,6 @@ DOMAIN-SUFFIX,openai.com,US-AI
 DOMAIN-SUFFIX,chatgpt.com,US-AI
 DOMAIN-SUFFIX,oaistatic.com,US-AI
 DOMAIN-SUFFIX,oaiusercontent.com,US-AI
-
-# Claude / Anthropic
-DOMAIN-SUFFIX,claude.ai,US-AI
-DOMAIN-SUFFIX,anthropic.com,US-AI
 
 # Gemini / Google AI
 DOMAIN-KEYWORD,gemini,US-AI
@@ -79,8 +75,6 @@ DOMAIN-SUFFIX,deepmind.google,US-AI
 
 # Sora / Grok / Perplexity 等其他 AI
 DOMAIN-SUFFIX,sora.com,US-AI
-DOMAIN-SUFFIX,grok.com,US-AI
-DOMAIN-SUFFIX,x.ai,US-AI
 DOMAIN-SUFFIX,perplexity.ai,US-AI
 DOMAIN-SUFFIX,copilot.microsoft.com,US-AI
 DOMAIN-SUFFIX,poe.com,US-AI
