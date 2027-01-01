@@ -1,7 +1,7 @@
 #!name=Dao 分流
 #!desc=Tailscale + AI 美国 + 去广告 三合一
 #!author=daodaocrazy
-#!version=1.3.2
+#!version=1.3.3
 
 ########################################
 # 综合分流 (2026-12-19 合并)
@@ -167,6 +167,3 @@ DOMAIN-SUFFIX,ads.xiaohongshu.com,REJECT
 DOMAIN,goblin.hupu.com,REJECT
 DOMAIN,e-goblin.hupu.com,REJECT
 DOMAIN,adfile.taoyuangu.com,REJECT
-
-[MITM]
-hostname = %APPEND% api.weibo.cn, sdk.weibo.cn, *.sinaimg.cn
